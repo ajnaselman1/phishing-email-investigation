@@ -1,6 +1,6 @@
 # Phishing Email Investigation Report
 
-**Report generated:** 2026-12-13T16:43:51.560048+00:00
+**Report generated:** 2026-12-13T18:13:25.213718+00:00
 **Investigation type:** Email Security Investigation
 **Report classification:** Security Investigation
 
@@ -19,7 +19,9 @@ This report documents the automated analysis of a potentially suspicious email. 
 
 ### Header Warnings
 - Reply-To domain differs from sender domain.
-- No SPF or Authentication-Results information found.
+- SPF authentication result not found.
+- DKIM authentication result not found.
+- DMARC authentication result not found.
 
 ## 3. Indicators of Compromise (IOCs)
 - URL: `http://login.example-suspicious.test/verify`
@@ -77,3 +79,4 @@ The automated investigation identified indicators requiring further review. The 
 - URLScan results are not included unless an actual scan was performed.
 - Missing email headers limit authentication analysis.
 - MITRE ATT&CK mappings indicate potential relevance, not proof of execution.
+
