@@ -1,21 +1,25 @@
 # Phishing Email Investigation & Threat Intelligence Platform
 
-A Python-based cybersecurity investigation tool designed to support SOC analysts in analyzing suspicious emails, identifying Indicators of Compromise (IOCs), collecting threat intelligence, and assessing potential security risks.
+A Python-based cybersecurity project designed to support phishing email investigations, extract Indicators of Compromise (IOCs), analyze suspicious URLs and domains, and generate structured incident investigation reports.
+
+## Project Overview
+
+This project simulates a practical SOC analyst workflow for investigating suspicious emails and identifying potential phishing threats.
+
+It combines email analysis, threat intelligence, IOC extraction, risk assessment, and MITRE ATT&CK mapping into one investigation workflow.
 
 ## Key Features
 
-- Email parsing and content extraction
-- Email header analysis
-- Sender and Reply-To comparison
-- URL and domain extraction
-- Suspicious URL analysis
-- WHOIS and DNS intelligence
-- VirusTotal API integration
-- Optional URLScan integration
-- IOC identification
-- MITRE ATT&CK technique mapping
-- Heuristic risk assessment
-- Automated incident investigation reports
+- **Email Parsing:** Extract email sender, recipient, subject, and message content.
+- **Email Header Analysis:** Inspect email headers and identify suspicious authentication indicators.
+- **IOC Extraction:** Extract suspicious URLs, domains, and email addresses.
+- **Domain Analysis:** Perform DNS and WHOIS-based domain investigation.
+- **URL Analysis:** Identify suspicious URL characteristics and potential phishing indicators.
+- **VirusTotal Integration:** Check indicator reputation using the VirusTotal API.
+- **URLScan Integration:** Support URL investigations using the URLScan API.
+- **MITRE ATT&CK Mapping:** Map observed behaviors to relevant ATT&CK techniques.
+- **Risk Assessment:** Calculate a risk score based on identified indicators.
+- **Incident Reporting:** Generate structured Markdown investigation reports.
 
 ## Technologies
 
@@ -26,82 +30,112 @@ A Python-based cybersecurity investigation tool designed to support SOC analysts
 - DNS
 - MITRE ATT&CK
 - Pytest
+- Git and GitHub
 
 ## Project Structure
 
 ```text
-app/
-samples/
-reports/
-evidence/
-tests/
-requirements.txt
-pytest.ini
-README.md
+phishing-email-investigation/
+├── app/
+│   ├── domain_analyzer.py
+│   ├── email_parser.py
+│   ├── header_analyzer.py
+│   ├── ioc_extractor.py
+│   ├── main.py
+│   ├── mitre_mapper.py
+│   ├── report_generator.py
+│   ├── risk_assessor.py
+│   ├── url_analyzer.py
+│   ├── urlscan.py
+│   └── virustotal.py
+├── samples/
+│   └── sample_phishing_email.eml
+├── reports/
+│   └── incident_investigation_report.md
+├── tests/
+├── .gitignore
+├── pytest.ini
+├── requirements.txt
+└── README.md
+```
 
 ## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ajnaselman1/phishing-email-investigation.git
+cd phishing-email-investigation
+```
 
 Create a virtual environment:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-
-## Installation
-
-Create a virtual environment:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-
+```
 
 Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
+## API Configuration
 
-Configuration
-Create a .env file in the project root:
-VIRUSTOTAL_API_KEY=your_virustotal_api_key
+VirusTotal and URLScan integrations support API-based enrichment.
 
+API keys are optional. The application can run without them, although external threat intelligence lookups will not be available.
 
-Never publish API keys or the .env file.
-Usage
+Configure keys locally in a `.env` file if available.
+
+**Important:** Never commit API keys, credentials, or `.env` files to GitHub.
+
+## Usage
+
 Run the investigation:
+
+```bash
 python -m app.main
+```
 
+The application processes the sample email and performs the configured investigation steps.
 
-Analyze a specific email:
-python -m app.main samples/sample_phishing_email.eml
+## Investigation Workflow
 
+1. Parse the suspicious email.
+2. Analyze email headers.
+3. Extract Indicators of Compromise.
+4. Investigate URLs and domains.
+5. Enrich indicators with available threat intelligence sources.
+6. Map relevant findings to MITRE ATT&CK.
+7. Assess the potential risk.
+8. Generate an incident investigation report.
 
-URLScan submission is optional and requires a separately configured API key.
-Investigation Workflow
-1. Email parsing
-2. Email header analysis
-3. IOC extraction
-4. URL analysis
-5. WHOIS and DNS investigation
-6. VirusTotal intelligence lookup
-7. Optional URLScan integration
-8. MITRE ATT&CK mapping
-9. Risk assessment
-10. Incident report generation
-Automated Testing
-Run the test suite:
+## Testing
+
+Run the automated test suite:
+
+```bash
 pytest -v
+```
 
+**Current test result:** 10 tests passed.
 
-Current test status: 10 passed.
-Generated Report
-The application generates:
+## Sample Investigation Report
 
-reports/incident_investigation_report.md
-Limitations
-- Threat intelligence depends on external API availability.
-- URLScan requires an API key and is optional.
-- WHOIS and DNS lookups may fail for reserved or unavailable domains.
-- Risk scoring is heuristic and requires analyst review.
-- MITRE ATT&CK mappings indicate potentially relevant techniques, not confirmed attacker activity.
-Disclaimer
-This project is intended for educational purposes, defensive cybersecurity research, and authorized security investigations.
+A sample report is available at:
+
+`reports/incident_investigation_report.md`
+
+The report demonstrates structured documentation of investigation findings, indicators, risk assessment, and threat intelligence results.
+
+## Disclaimer
+
+This project is intended for educational purposes and cybersecurity portfolio demonstration.
+
+The included email sample and indicators are synthetic. Automated findings and heuristic risk scores should be validated by a security analyst before being treated as confirmed malicious activity.
+
+## Author
+
+Cybersecurity | SOC Analysis | Threat Intelligence | Python
