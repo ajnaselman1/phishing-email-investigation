@@ -1,7 +1,8 @@
 # Phishing Email Investigation Report
 
-**Report generated:** 2026-12-13T14:37:50.766358+00:00
+**Report generated:** 2026-12-13T16:43:51.560048+00:00
 **Investigation type:** Email Security Investigation
+**Report classification:** Security Investigation
 
 ## 1. Executive Summary
 - Subject: Urgent: Account Verification Required
@@ -9,11 +10,14 @@
 - Risk score: 50/100
 - Severity: MEDIUM
 
+This report documents the automated analysis of a potentially suspicious email. Findings require analyst validation.
+
 ## 2. Email Header Analysis
 - Sender: support@example-suspicious.test
 - Reply-To: verify@example-redirect.test
-- Return-Path:
-### Header warnings
+- Return-Path: Not available
+
+### Header Warnings
 - Reply-To domain differs from sender domain.
 - No SPF or Authentication-Results information found.
 
@@ -25,39 +29,51 @@
 - URL: http://login.example-suspicious.test/verify
 - Valid: True
 - Risk level: HIGH
-- Suspicious indicator: URL does not use HTTPS
-- Suspicious indicator: Domain contains hyphens
-- Suspicious indicator: Suspicious keyword detected: login
-- Suspicious indicator: Suspicious keyword detected: verify
+
+### Suspicious URL Indicators
+- URL does not use HTTPS
+- Domain contains hyphens
+- Suspicious keyword detected: login
+- Suspicious keyword detected: verify
 
 ## 5. VirusTotal Threat Intelligence
 - Status: unavailable
-- Malicious: None
-- Suspicious: None
-- Harmless: None
-- Undetected: None
+- Threat intelligence lookup was unavailable.
+- No VirusTotal detection verdict can be reported.
 
 ## 6. MITRE ATT&CK Mapping
+The following techniques are potential mappings based on observed email characteristics. They do not confirm attacker activity.
+
 - **T1566 – Phishing**: Email contains one or more URLs.
 - **T1566.002 – Spearphishing Link**: Email contains a URL and language encouraging account interaction.
 
 ## 7. Risk Assessment
+The risk score is based on automated heuristic indicators and should not be interpreted as definitive proof of malicious activity.
+
 - Suspicious URL characteristics (Points: 30)
 - Email header warnings (Points: 15)
 - URLs extracted from email (Points: 5)
 
-## 8. Analyst Conclusion
-The findings require analyst review. The risk score is heuristic and does not independently confirm malicious activity.
+## 8. Evidence and Analyst Notes
+- Original email should be preserved for further investigation.
+- Extracted IOCs should be validated before blocking.
+- External threat intelligence results should be documented.
+- Automated findings require manual verification.
 
-## 9. Recommended Actions
-- Do not click suspicious links.
-- Verify the sender through an independent channel.
+## 9. Analyst Conclusion
+The automated investigation identified indicators requiring further review. The findings do not independently establish that the email is malicious. A qualified analyst should validate the evidence before making an incident determination.
+
+## 10. Recommended Actions
+- Do not click suspicious links or open untrusted attachments.
+- Verify the sender through an independent communication channel.
+- Validate extracted indicators using trusted threat intelligence sources.
 - Block confirmed malicious indicators where appropriate.
 - Preserve the original email and investigation evidence.
 - Escalate confirmed incidents according to organizational procedures.
 
-## 10. Investigation Limitations
-- Automated analysis may produce false positives.
-- VirusTotal results depend on available vendor detections.
+## 11. Investigation Limitations
+- Automated analysis may produce false positives or false negatives.
+- VirusTotal results depend on API availability and vendor detections.
 - URLScan results are not included unless an actual scan was performed.
-- MITRE mapping indicates potential relevance, not proof of execution.
+- Missing email headers limit authentication analysis.
+- MITRE ATT&CK mappings indicate potential relevance, not proof of execution.
